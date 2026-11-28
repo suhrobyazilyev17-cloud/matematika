@@ -2,53 +2,57 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Matematika poygasi</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanash va hisoblash — 1-sinf</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
 
 <section id="start">
-  <h1>Matematika poygasi</h1>
-  <p class="lead">10 ta misol, 3 ta jon. Tez va toʻgʻri javob bering — seriya ball beradi.</p>
-  <div class="card"><h2>Amal</h2>
-    <div class="row" id="ops">
-      <button class="chip" data-v="+" aria-pressed="true">+</button>
-      <button class="chip" data-v="-" aria-pressed="false">−</button>
-      <button class="chip" data-v="*" aria-pressed="false">×</button>
-      <button class="chip" data-v="/" aria-pressed="false">÷</button>
-      <button class="chip" data-v="mix" aria-pressed="false">Aralash</button>
-    </div></div>
-  <div class="card"><h2>Qiyinlik</h2>
-    <div class="row" id="lvl">
-      <button class="chip" data-v="0" aria-pressed="false">Oson</button>
-      <button class="chip" data-v="1" aria-pressed="true">Oʻrta</button>
-      <button class="chip" data-v="2" aria-pressed="false">Qiyin</button>
-    </div></div>
-  <button class="go" id="play">Boshlash</button>
-  <div class="best" id="best"></div>
+  <div class="mascot">🐻</div>
+  <h1>Hisoblaymiz!</h1>
+  <p class="lead">Ayiqcha bilan sanash va hisoblashni oʻrganamiz.</p>
+
+  <div class="card"><h2>Nimani mashq qilamiz?</h2>
+    <div class="row" id="modes">
+      <button class="chip" data-v="count" aria-pressed="false">🍎 Sanash</button>
+      <button class="chip" data-v="add" aria-pressed="true">➕ Qoʻshish</button>
+      <button class="chip" data-v="sub" aria-pressed="false">➖ Ayirish</button>
+      <button class="chip" data-v="mix" aria-pressed="false">⭐ Aralash</button>
+    </div>
+  </div>
+
+  <div class="card"><h2>Sonlar</h2>
+    <div class="row" id="lvls">
+      <button class="chip" data-v="10" aria-pressed="true">10 gacha</button>
+      <button class="chip" data-v="20" aria-pressed="false">20 gacha</button>
+    </div>
+  </div>
+
+  <button class="go" id="play">Boshlaymiz!</button>
 </section>
 
 <section id="game" class="hide">
-  <div class="hud"><span id="prog">1 / 10</span><span class="lives" id="lives" aria-label="Jonlar">♥♥♥</span><span id="score">0 ball</span></div>
-  <div class="bar" aria-hidden="true"><i id="t"></i></div>
-  <div class="card q" id="qcard"><div class="expr" id="expr"></div><div class="meta" id="meta"></div></div>
+  <div class="stars" id="stars" aria-label="Yutuqlar"></div>
+  <div class="card q">
+    <div class="pics" id="pics" aria-hidden="true"></div>
+    <div class="expr" id="expr"></div>
+  </div>
+  <div class="msg" id="msg" aria-live="polite">&nbsp;</div>
   <div class="opts" id="opts"></div>
 </section>
 
 <section id="end" class="hide">
-  <h1 id="endt">Natija</h1>
+  <div class="mascot" id="endface">🐻</div>
+  <h1 id="endt">Barakalla!</h1>
   <div class="card" style="text-align:center">
-    <div class="big" id="final">0</div><div style="color:var(--muted)">ball</div>
-    <div class="stats">
-      <div><b id="s-ok">0</b><span>toʻgʻri javob</span></div>
-      <div><b id="s-streak">0</b><span>eng uzun seriya</span></div>
-    </div>
-    <div id="newbest" style="font-weight:700;color:var(--good);min-height:24px"></div>
+    <div class="big" id="final">0</div>
+    <div class="sub">10 tadan toʻgʻri javob</div>
+    <div class="stars end" id="endstars"></div>
   </div>
-  <button class="go" id="again">Qayta oʻynash</button>
+  <button class="go" id="again">Yana oʻynaymiz</button>
 </section>
 
 </main>
